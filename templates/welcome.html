@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Welcome</title></head>
+<body>
+    <h2>Welcome, {{ username }}!</h2>
+    <p>You have successfully logged in.</p>
+
+    <h3>Predict Admission Chance</h3>
+    <form method="POST">
+        GRE Score: <input type="number" name="gre" required><br><br>
+        TOEFL Score: <input type="number" name="toefl" required><br><br>
+        University Rating: <input type="number" name="university_rating" min="1" max="5" required><br><br>
+        SOP: <input type="number" name="sop" step="0.5" required><br><br>
+        LOR: <input type="number" name="lor" step="0.5" required><br><br>
+        CGPA: <input type="number" name="cgpa" step="0.01" required><br><br>
+        Research (1 = Yes, 0 = No): <input type="number" name="research" min="0" max="1" required><br><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Admission Chance: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
